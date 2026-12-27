@@ -1,6 +1,6 @@
 # Seraph Vein — QA Playtest Review (2026-12-27 08:10 EST)
 
-**Status:** FAIL — 0 Critical, 1 Major, 1 Minor (1 Needs Design Review)
+**Status:** FAIL — 0 Critical, 1 Major, 1 Minor (2 Needs Design Review)
 **Target:** https://seraph-vein.apps.grok.bot
 **Build / Commit / Seed:** `V8.0 MIRROR-CLEFT APOCALYPSE` (**new build**; HTML Last-Modified Dec 27, 2026 07:30 EST, ETag `c05bbd53…`) | Seed: not shown on screen
 **Harness:** Playwright + SwiftShader (`960×540`, DPR 1, 545.1s scripted loop / 556.1s recording). Started by clicking `BEGIN DESCENT` at (410, 204), then moving the cursor to (950, 530).
@@ -31,16 +31,16 @@
   2. Die once (e.g. in `DROWNED CLOISTER`) and respawn in `NAVE GATE` with `R`.
   3. Move left along `NAVE GATE` with jumps/dashes until the player enters the inverted `SANCTUM ASTROLABE · GRAVITY FOLDS` area (~02:10).
   4. Keep exploring left/right with jumps, double jumps, dashes and attacks.
-- **Expected vs. Actual:** Expected a reachable way back down or onward into other rooms. Actual: from 02:29 to the end (09:15) the player never left this area — debug `y` stayed 17–62 while `x` swept the full 11–2869 width of the room, with no room change across ~130 explore steps. It may be an unmapped exit or intended puzzle design, but it is a potential progression soft-lock for the scripted run, so it needs a design call.
+- **Expected vs. Actual:** Expected a reachable way back down or onward into other rooms. Actual: from 02:29 to the end (09:15) the player never left this area — debug `y` stayed 17–174 while `x` swept the full 11–2869 width of the room, with no room change across ~130 explore steps. It may be an unmapped exit or intended puzzle design, but it is a potential progression soft-lock for the scripted run, so it needs a design call.
 - **Evidence:** `2026/12/27/08:10-seraph.mp4` (02:10–09:15), `/workspace/vein-qa/2026-12-27-0810/seraph-vein/midX.png` (04:10), `end.png` (09:15), `telemetry.json` polls.
 
-### 2. Camera clips or loses the player in the gravity-fold area — Minor (carried over from 06:44 EST; partially improved)
+### 2. Player sprite overlaps the platform in the gravity-fold area — Minor (Needs Design Review; related to 06:44 EST camera clipping)
 - **Build / Commit / Seed:** `V8.0 MIRROR-CLEFT APOCALYPSE` | Seed not shown
 - **Steps to Reproduce:**
   1. Follow steps 1–3 above.
-  2. Move and dash along the corridor corners and watch the player sprite.
-- **Expected vs. Actual:** Expected the player to stay fully on-screen. Actual: the player is mostly framed now (`midX.png`, `end.png` show the sprite in view), but drops in clipped by the top edge at 02:10–02:12, sinks into the floor/wall line at corners at 02:17–02:38 and 04:22–04:40, and leaves the frame at 03:14, 07:13–07:14 and on a dash at 08:54–08:55.
-- **Evidence:** `2026/12/27/08:10-seraph.mp4` (02:10, 02:17, 03:14, 04:22, 07:13, 08:54).
+  2. Move and dash along the corridor and watch the player sprite.
+- **Expected vs. Actual:** Expected the player sprite to align with the surface it stands on. Actual: the player is visible in frames at 03:14, 04:10, 07:13 and 08:55, so camera framing is improved, but the lower part of the sprite overlaps the gray platform. Whether this overlap is intended for inverted gravity needs a design check.
+- **Evidence:** `2026/12/27/08:10-seraph.mp4` (03:14, 04:10, 07:13, 08:55), `/workspace/vein-qa/2026-12-27-0810/seraph-vein/overlap-0314.png`, `/workspace/vein-qa/2026-12-27-0810/seraph-vein/midX.png`
 
 ## Notes
 - Recording started 08:10 EST; ~9.1 minutes of real gameplay (00:09–09:15).
