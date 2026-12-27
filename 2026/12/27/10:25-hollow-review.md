@@ -1,6 +1,6 @@
 # Hollow Vein — QA Playtest Review (2026-12-27 10:25 EST)
 
-**Status:** PASS — 0 Critical, 0 Major, 3 Minor (1 Needs Design Review)
+**Status:** PASS — 0 Critical, 0 Major, 2 Minor
 **Target:** https://hollow-vein.apps.grok.bot
 **Build / Commit / Seed:** `3.4 CATHEDRAL OF SHARP INK` (**new build** since `3.3`; HTML Last-Modified Dec 27, 2026 09:34 EST, ETag `0e32642a…`) | Seed: not shown on screen
 **Harness:** Playwright + SwiftShader (`960×540`, DPR 1, 549.0s scripted loop / 560.6s recording)
@@ -11,7 +11,7 @@
 - **FPS:** avg **55.69** | min 2.07 | p5 30.03 | median 59.88
 - **Stalls (>250ms):** 1 (startup, 483ms)
 - **Console Errors:** 0 | **Page Errors:** 0 | **Failed/4xx+ Requests:** 0 | **WebGL Context Lost:** 0
-- **Debug Global:** `window.__GAME_DEBUG__` exposed; 278 polls. Modes: `title`, `play`, `pause`, `dead`. Rooms (8): `MOSS SHRINE`, `SPORE GALLERY`, `ROOT CROSSING`, `DASH CHASM`, `LANTERN WELL`, `MOSS RELIQUARY`, `MOLTEN SPAN` (30 transitions). Forms: `VEIN NEEDLE`, `CENSER GREATBLADE`. 167 explore steps. **Deaths: 1** (down from 8 at 08:20 EST).
+- **Debug Global:** `window.__GAME_DEBUG__` exposed; 278 polls. Modes: `title`, `play`, `pause`, `dead`. Rooms (7): `MOSS SHRINE`, `SPORE GALLERY`, `ROOT CROSSING`, `DASH CHASM`, `LANTERN WELL`, `MOSS RELIQUARY`, `MOLTEN SPAN` (30 transitions). Forms: `VEIN NEEDLE`, `CENSER GREATBLADE`. 167 explore steps. **Deaths: 1** (down from 8 at 08:20 EST).
 
 ## Verified Fixes Since `3.3`
 - **Early `MOSS SHRINE` death:** the same three 1.5s `ArrowRight` holds from spawn now leave HP at 5/5 (previously 5→2 and death at 00:28).
@@ -41,13 +41,8 @@
 - **Expected vs. Actual:** Expected the HUD on a clear backing or in a free area. Actual: the text now sits at the bottom right with no backing and lands right on the white floor and platform lines, which hurts readability (00:46, 01:00, 02:34, 03:47–04:19; `end.png` at 09:16 in `ROOT CROSSING`).
 - **Evidence:** `/workspace/vein-qa/2026-12-27-1010/hollow-vein/end.png`, `midX.png`, `f_511.png`
 
-### 3. `Enter` at the shrine does not open `SHRINE LOADOUT` — Minor (Needs Design Review)
-- **Build / Commit / Seed:** `3.4 CATHEDRAL OF SHARP INK` | Seed not shown
-- **Steps to Reproduce:**
-  1. Stand at the `MOSS SHRINE` shrine until the `ENTER LOADOUT` prompt shows.
-  2. Press `Enter`.
-- **Expected vs. Actual:** Expected the `SHRINE LOADOUT` modal. Actual: the debug modal stays `none` (00:27). At 06:46 and 09:02 the prompt was showing, but `Enter` started floating NPC dialogue instead of opening the loadout. The player can still walk away, so nothing soft-locks. The loadout may now need an unlock first or another key, so this needs a design call.
-- **Evidence:** `2026/12/27/10:25-hollow.mp4` (00:27, 06:46, 09:02), `/workspace/vein-qa/2026-12-27-1010/hollow-run.out` (`shrine-enter-check`)
+## Not Verified
+- **Shrine loadout:** The only logged `Enter` press during gameplay was at 00:27, when the player had already moved into `SPORE GALLERY` (`x` 115). The player was still dead in `MOLTEN SPAN` at 09:02. This run therefore doesn't establish whether the loadout opens correctly at the shrine.
 
 ## Notes
 - Recording started 10:25 EST; ~9.2 minutes of real gameplay (00:10–09:19). No source files were modified.
